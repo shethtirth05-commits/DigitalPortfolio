@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirth Sheth – Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --primary-light: #818cf8;
+        --secondary: #ec4899;
+        --accent: #14b8a6;
+        --dark: #0f172a;
+        --dark-light: #1e293b;
+        --light: #f8fafc;
+        --text: #334155;
+        --text-light: #64748b;
+        --white: #ffffff;
+        --shadow: rgba(99, 102, 241, 0.1);
+    }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        background: var(--light);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        opacity: 0.05;
+    }
+
+    .animated-bg::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 20%, rgba(20, 184, 166, 0.2) 0%, transparent 50%);
+        animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    /* Scroll Progress Bar */
+    .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        z-index: 1000;
+        transition: width 0.2s ease;
+    }
+
+    /* Header */
+    header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+        padding: 80px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: grid-move 20s linear infinite;
+    }
+
+    @keyframes grid-move {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .profile-container {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 30px;
+        animation: fadeInDown 1s ease;
+    }
+
+    header img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid var(--white);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease;
+    }
+
+    .profile-container:hover img {
+        transform: scale(1.05) rotate(5deg);
+    }
+
+    header h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+        animation: fadeInUp 1s ease 0.2s both;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    header p {
+        font-size: 1.2em;
+        opacity: 0.95;
+        animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    header .tagline {
+        font-size: 1.1em;
+        font-style: italic;
+        margin-top: 15px;
+        padding: 15px 30px;
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        display: inline-block;
+        animation: fadeInUp 1s ease 0.6s both;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Navigation */
+    nav {
+        background: var(--white);
+        padding: 15px 20px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 20px var(--shadow);
+        backdrop-filter: blur(10px);
+        animation: slideDown 0.5s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            transform: translateY(-100%);
+        }
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    nav a {
+        color: var(--text);
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: inline-block;
+        position: relative;
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    nav a:hover {
+        color: var(--primary);
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    nav a:hover::after {
+        width: 80%;
+    }
+
+    /* Sections */
+    section {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: 40px auto;
+        background: var(--white);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px var(--shadow);
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInSection 0.8s ease forwards;
+        position: relative;
+        overflow: hidden;
+    }
+
+    section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    }
+
+    @keyframes fadeInSection {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    section:nth-child(even) {
+        animation-delay: 0.1s;
+    }
+
+    h2 {
+        color: var(--primary);
+        border-left: 5px solid var(--primary);
+        padding-left: 15px;
+        margin-bottom: 30px;
+        font-size: 2em;
+        position: relative;
+        display: inline-block;
+    }
+
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 15px;
+        width: 60px;
+        height: 3px;
+        background: var(--accent);
+        border-radius: 2px;
+    }
+
+    h3 {
+        color: var(--primary-dark);
+        margin: 25px 0 15px;
+        font-size: 1.5em;
+    }
+
+    p {
+        margin-bottom: 15px;
+        color: var(--text);
+        line-height: 1.8;
+    }
+
+    ul {
+        padding-left: 20px;
+        margin-bottom: 20px;
+    }
+
+    li {
+        margin-bottom: 10px;
+        color: var(--text);
+        position: relative;
+        padding-left: 10px;
+    }
+
+    li::before {
+        content: '▹';
+        position: absolute;
+        left: -10px;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    /* Cards */
+    .project-card {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+        transform: translateX(10px);
+        box-shadow: 0 10px 30px var(--shadow);
+    }
+
+    .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+
+    .skill-item {
+        background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+        color: var(--white);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: default;
+    }
+
+    .skill-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(99, 102, 241, 0.3);
+    }
+
+    /* SWOT Box */
+    .swot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+
+    .swot-item {
+        padding: 20px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .swot-item:nth-child(1) {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .swot-item:nth-child(2) {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+    }
+
+    .swot-item:nth-child(3) {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+    }
+
+    .swot-item:nth-child(4) {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    .swot-item:hover {
+        transform: scale(1.05);
+    }
+
+    /* Testimonial */
+    .testimonial-box {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+        padding: 30px;
+        border-radius: 15px;
+        border-left: 4px solid var(--accent);
+        font-style: italic;
+        position: relative;
+        margin: 20px 0;
+    }
+
+    .testimonial-box::before {
+        content: '"';
+        font-size: 4em;
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        color: var(--primary);
+        opacity: 0.3;
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+        color: var(--white);
+        margin-top: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 30% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%);
+        animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
+    .footer-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        header h1 {
+            font-size: 2em;
+        }
+
+        nav a {
+            display: block;
+            margin: 5px 0;
+        }
+
+        section {
+            padding: 40px 15px;
+            margin: 20px 10px;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        .skill-grid, .swot-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Scroll to top button */
+    .scroll-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        opacity: 0;
+        transform: scale(0);
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px var(--shadow);
+        z-index: 999;
+    }
+
+    .scroll-top.visible {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .scroll-top:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg"></div>
+
+<!-- Scroll Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Header -->
+<header>
+    <div class="header-content">
+        <div class="profile-container">
+            <img src="profile.jpeg" alt="Tirth Sheth Profile Photo">
+        </div>
+        <h1><b>Tirth Sheth</b></h1>
+        <p><b>B.Tech Computer Engineering | PDPU (2023–2027)</b></p>
+        <p class="tagline">"Using knowledge to build meaningful, impactful solutions."</p>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav>
+    <a href="#toc">Table of Contents</a>
+    <a href="#intro">Introduction</a>
+    <a href="#resume">Resume</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#collab">Collaboration</a>
+    <a href="#ethics">Ethics</a>
+    <a href="#future">Future Goals</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#testimonial">Testimonial</a>
+</nav>
+
+<!-- Table of Contents -->
+<section id="toc">
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#intro">Introduction & Learning Philosophy</a></li>
+        <li><a href="#resume">Resume / CV</a></li>
+        <li><a href="#projects">Interdisciplinary Projects & Research</a></li>
+        <li><a href="#skills">Advanced Skill Development</a></li>
+        <li><a href="#collab">Collaborative & Leadership Experience</a></li>
+        <li><a href="#ethics">Global Awareness & Ethical Considerations</a></li>
+        <li><a href="#future">Future Aspirations & Professional Development</a></li>
+        <li><a href="#conclusion">Conclusion & Self-Assessment</a></li>
+        <li><a href="#testimonial">Testimonial</a></li>
+    </ul>
+</section>
+
+<!-- Introduction -->
+<section id="intro">
+    <h2>Introduction & Learning Philosophy</h2>
+    <p>
+        I am a second-year B.Tech Computer Engineering student at PDPU with a passion 
+        for solving real-world problems through technology. I believe learning is most 
+        effective when it is hands-on, collaborative, and driven by curiosity.
+    </p>
+    <p>My learning philosophy focuses on:</p>
+    <ul>
+        <li>Building practical solutions through experimentation</li>
+        <li>Understanding core concepts deeply rather than memorizing</li>
+        <li>Contributing to society using technology</li>
+        <li>Working in teams and learning from peers</li>
+    </ul>
+</section>
+
+<!-- Resume -->
+<section id="resume">
+    <h2>Resume / CV</h2>
+
+    <h3>Education</h3>
+    <p><b>B.Tech in Computer Engineering</b> — PDPU (2023–2027)</p>
+
+    <h3>Experience</h3>
+    <ul>
+        <li><b>CSSI Rural Internship</b> — Lions Industrial Training Centre (May–June 2024)</li>
+        <li>Conducted field research, surveys & awareness sessions</li>
+        <li>Worked on rural education & vocational training studies</li>
+    </ul>
+
+    <h3>Sports</h3>
+    <p>GRPL Cricket Tournament – Runner-Up (2025)</p>
+
+    <h3>Skills</h3>
+    <div class="skill-grid">
+        <div class="skill-item">
+            <h4>Technical Skills</h4>
+            <p>C, Python, Java, AutoCAD, MS Office</p>
+        </div>
+        <div class="skill-item">
+            <h4>Soft Skills</h4>
+            <p>Time Management, Teamwork, Communication</p>
+        </div>
+    </div>
+
+    <h3>Languages</h3>
+    <p>Gujarati (Native), Hindi (Proficient), English (Advanced)</p>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2>Interdisciplinary Projects & Research</h2>
+
+    <div class="project-card">
+        <h3>1. Smart Irrigation System</h3>
+        <p><b>Overview:</b> Developed an Arduino-based system to optimize water usage in agriculture.</p>
+        <p><b>Methodology:</b> Utilized soil moisture sensors and microcontroller-based automation to monitor and control water distribution.</p>
+        <p><b>Outcome:</b> Achieved efficient water distribution, significantly reducing wastage and improving crop yield.</p>
+        <p><b>Challenges:</b> Faced difficulties in tuning sensor sensitivity and conducting field calibration under varying environmental conditions.</p>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>Advanced Skill Development</h2>
+
+    <ul>
+        <li><b>Programming Mastery:</b> Hands-on experience in C, Python, Java with multiple project implementations</li>
+        <li><b>Technical Tools:</b> Proficient in AutoCAD for design and MS Office for documentation</li>
+        <li><b>Soft Skills:</b> Strong leadership, effective communication, and collaborative teamwork abilities</li>
+    </ul>
+
+    <p>Documentation includes code snippets, design models, and evaluation feedback (available upon request).</p>
+</section>
+
+<!-- Collaboration -->
+<section id="collab">
+    <h2>Collaborative & Leadership Experiences</h2>
+
+    <p>
+        During my rural internship, I worked closely with diverse teams conducting comprehensive field research.  
+        I contributed to survey planning, community interaction, and managing awareness sessions effectively.
+    </p>
+
+    <ul>
+        <li>Coordinated team activities and delegated tasks efficiently</li>
+        <li>Resolved conflicts during field operations through effective communication</li>
+        <li>Engaged in collective problem-solving in challenging rural environments</li>
+    </ul>
+</section>
+
+<!-- Ethics -->
+<section id="ethics">
+    <h2>Global Awareness & Ethical Considerations</h2>
+
+    <p>
+        While working on rural development projects, I learned about the ethical responsibility of 
+        designing solutions that respect local needs and cultural contexts.
+    </p>
+    <ul>
+        <li>Evaluated fairness of technology deployment in underserved rural areas</li>
+        <li>Studied ethical issues including the digital divide and privacy concerns</li>
+        <li>Reflected on the global need for sustainable and inclusive innovations</li>
+    </ul>
+</section>
+
+<!-- Future Goals -->
+<section id="future">
+    <h2>Future Aspirations & Professional Development</h2>
+    <p>
+        My goal is to specialize in software development and AI-based solutions that create meaningful impact.
+    </p>
+    <p>I plan to:</p>
+    <ul>
+        <li>Deepen my technical expertise in modern programming frameworks and technologies</li>
+        <li>Work on impactful community-centered technology projects</li>
+        <li>Engage in continuous learning through advanced courses and industry internships</li>
+        <li>Contribute to open-source projects and collaborative development initiatives</li>
+    </ul>
+</section>
+
+<!-- Conclusion -->
+<section id="conclusion">
+    <h2>Conclusion & Self-Assessment</h2>
+    <p>
+        This portfolio reflects my learning journey, achievements, and unwavering commitment to personal and professional growth.
+    </p>
+    <h3>SWOT Analysis</h3>
+    <div class="swot-grid">
+        <div class="swot-item">
+            <h4>Strengths</h4>
+            <p>Problem-solving, teamwork, adaptability, quick learner</p>
+        </div>
+        <div class="swot-item">
+            <h4>Weaknesses</h4>
+            <p>Need more industry exposure and practical experience</p>
+        </div>
+        <div class="swot-item">
+            <h4>Opportunities</h4>
+            <p>Strong tech ecosystem at PDPU, emerging tech trends</p>
+        </div>
+        <div class="swot-item">
+            <h4>Threats</h4>
+            <p>Rapidly changing technology landscape, competition</p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonial -->
+<section id="testimonial">
+    <h2>Testimonial</h2>
+    <div class="testimonial-box">
+        <p>
+            Tirth is a hardworking and dedicated student who consistently demonstrates curiosity, 
+            discipline, and teamwork. His ability to adapt and learn quickly makes him a promising engineering talent.
+        </p>
+        <p><b>— Mentor, Lions Industrial Training Centre</b></p>
+    </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="footer-content">
+        <p>© 2025 Tirth Sheth | Digital Portfolio</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Built with passion and dedication</p>
+    </div>
+</div>
+
+<!-- Scroll to Top Button -->
+<button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+<script>
+// Scroll Progress Bar
+window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+
+    // Show/hide scroll to top button
+    const scrollBtn = document.getElementById('scrollTop');
+    if (winScroll > 300) {
+        scrollBtn.classList.add('visible');
+    } else {
+        scrollBtn.classList.remove('visible');
+    }
+});
+
+// Scroll to top function
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// Smooth scroll for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Intersection Observer for section animations
+const sections = document.querySelectorAll('section');
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+        }
+    });
+}, observerOptions);
+
+sections.forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
